@@ -1,0 +1,4 @@
+# Local device secrets (WiFi/EAP credentials, AWS IoT endpoint, certs).
+# Each sketch folder expects a locally created credentials.h; never commit it.
+credentials.h
+.env
