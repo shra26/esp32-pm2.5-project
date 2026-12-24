@@ -27,6 +27,9 @@ int err = SimpleDHTErrSuccess;
 
 void mySubCallBackHandler (char *topicName, int payloadLen, char *payLoad)
 {
+    // payloadLen comes from the network; clamp it to the buffer size.
+    if (payloadLen < 0) payloadLen = 0;
+    if (payloadLen > (int)sizeof(rcvdPayload) - 1) payloadLen = sizeof(rcvdPayload) - 1;
     strncpy(rcvdPayload,payLoad,payloadLen);
     rcvdPayload[payloadLen] = 0;
     msgReceived = 1;
